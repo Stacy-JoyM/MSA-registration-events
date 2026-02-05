@@ -1,0 +1,151 @@
+/* Main container adjustments for fitted view */
+/* Main Layout */
+/* Main container adjustments for fitted view */
+/* Adjusted Grid: Keeps cards tighter together */
+.main {
+    position: relative;
+    z-index: 0;
+    padding-top: 110px;
+    min-height: calc(100vh - 120px);
+}
+
+body {
+    background-color: #ffffff;
+    background-image: url("/index/assets/mascot_bg.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.page-title {
+    margin-left:90px;
+    margin-bottom: 1rem;
+    font-size:24px;
+    position: relative;
+    /* ...underline effect */
+}
+
+.page-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px; 
+    height: 2px;
+    background: linear-gradient(90deg, #F18F01 0%, rgba(241, 143, 1, 0) 100%);
+    border-radius: 2px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 18px; 
+    font-weight:900;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 3fr);
+    gap: 2.5rem; /* Reduced gap */
+    margin-top: 1rem;
+    max-width: 1000px; /* Reduced from 1000px to make cards smaller */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* Event Cards - Even sizing */
+.event-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.5s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 250px; /* Ensure consistent height */
+    position: relative; /* Required for absolute positioning of button */
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Adjusted Image Height: Makes the card shorter */
+.event-image {
+    width: 100%;
+    height: 250px; /* Changed from 200px */
+    overflow: hidden;
+    background-color: #f0f0f0;
+}
+
+.event-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.event-card:hover .event-image img {
+    transform: scale(1.05);
+}
+
+/* Adjusted Content Padding */
+.event-content {
+    padding: 0.5rem 1rem; /* Consistent padding */
+    display: flex;
+    flex-direction: column;
+    flex: 1; /* Take remaining space */
+    justify-content: space-between;
+}
+
+
+.event-title {
+    font-size: 1rem;
+    margin-bottom:0;
+}
+
+.event-date {
+    margin: 0 0;
+    font-size: 0.9rem;
+
+}
+
+/* Event actions row - date and button on same line */
+.event-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+/* Apply Button: In event actions row */
+.apply-btn {
+    background-color: #ed2345;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    color: #fff;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    position: static; /* Changed from absolute */
+    margin-right: 2px; /* Push to right */
+}
+
+.apply-btn:hover {
+    background-color: #d91f3e;
+    transform: translateY(-2px);
+}
+
+.apply-btn:active {
+    transform: translateY(0);
+}

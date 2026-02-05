@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    <link rel="stylesheet" href="/index/styles/index.css">
+    <link rel="stylesheet" href="/admin/styles/admin.css">
+</head>
+<body>
+    <main class="admin">
+        <header class="admin-header">
+            <div>
+                <p class="admin-kicker">Admin Login</p>
+                <h1 class="admin-title">Momentum Sports Admin</h1>
+            </div>
+        </header>
+
+        <section class="admin-card login-card">
+            <h2>Sign in</h2>
+
+            <div id="gmailWarningBox" style="display: none; background: #fff3cd; border: 1px solid #ffeeba; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <p style="color: #856404; font-size: 0.9rem; margin: 0 0 10px 0;">
+                    <strong>⚠️ Action Required:</strong> Your Gmail connection is missing or expired (7-day limit).
+                </p>
+                <a id="connectGmailLink" href="#" class="admin-btn" style="background-color: #4285F4; color: white; text-decoration: none; display: block; text-align: center; font-size: 0.85rem;">
+                    Link Gmail to Send Emails
+                </a>
+            </div>
+
+            <div id="loginFormContainer">
+                <p>Enter your admin password to continue.</p>
+                <form id="adminLoginForm" class="login-form">
+                    <input type="password" id="adminLoginPassword" placeholder="Admin password" required>
+                    <button type="submit" class="admin-btn">Sign in</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        window.API_BASE_URL = "{{apiBaseUrl}}";
+    </script>
+    <script src="/admin/scripts/admin-login.js"></script>
+</body>
+</html>

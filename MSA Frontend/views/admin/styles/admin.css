@@ -1,0 +1,260 @@
+@import url("/index/styles/index.css");
+
+* {
+    box-sizing: border-box;
+}
+
+
+
+.admin {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+    font-size: 16px;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.admin-kicker {
+    margin: 0;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #6b6b6b;
+}
+
+.admin-title {
+    margin: 6px 0 0;
+    font-size: 32px;
+}
+
+.admin-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.gmail-status {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+}
+
+.gmail-status.connected {
+    background: #ecfdf3;
+    color: #166534;
+    border-color: #22c55e;
+}
+
+.gmail-status.disconnected {
+    background: #fff1f2;
+    color: #9f1239;
+    border-color: #fb7185;
+}
+
+.admin-select {
+    padding: 9px 36px 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(241, 143, 1, 0.45);
+    background: #fff;
+    color: #111827;
+    font-weight: 600;
+    font-size: 16px;
+    min-width: 170px;
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, #f18f01 50%),
+        linear-gradient(135deg, #f18f01 50%, transparent 50%),
+        linear-gradient(to right, rgba(241, 143, 1, 0.25), rgba(241, 143, 1, 0.25));
+    background-position: calc(100% - 18px) 55%, calc(100% - 12px) 55%, calc(100% - 36px) 50%;
+    background-size: 6px 6px, 6px 6px, 1px 24px;
+    background-repeat: no-repeat;
+}
+
+.admin-select:focus {
+    outline: none;
+    border-color: rgba(241, 143, 1, 0.75);
+    box-shadow: 0 0 0 3px rgba(241, 143, 1, 0.25);
+}
+
+.admin-btn {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    background: #ed2345;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    transition: transform 0.2s ease;
+}
+
+.admin-btn:hover {
+    transform: scale(1.03);
+}
+
+.admin-btn:active {
+    transform: scale(1);
+}
+
+.admin-btn.ghost {
+    background: #fff;
+    color: #0f7a43;
+    border: 1px solid #0f7a43;
+}
+
+
+.admin-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.admin-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.login-card {
+    max-width: 420px;
+}
+
+.login-form {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.login-form input {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #d2d2d2;
+    font-size: 15px;
+}
+
+.login-note {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #6b6b6b;
+}
+
+.admin-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.summary-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.summary-card h3 {
+    margin: 8px 0 0;
+    font-size: 30px;
+}
+
+.admin-table-wrap {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    overflow-x: auto;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 980px;
+}
+
+.admin-table th,
+.admin-table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #e6e6e6;
+    font-size: 16px;
+}
+
+.admin-table th {
+    background: #f3f3f3;
+    color: inherit;
+    font-weight: 600;
+}
+
+.admin-table select {
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid #d2d2d2;
+    background: #fff;
+    font-size: 15px;
+}
+
+.status-select {
+    font-weight: 600;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.status-select[data-status="applied"] {
+    background: #f4f4f5;
+    border-color: #d1d5db;
+    color: #111827;
+}
+
+.status-select[data-status="shortlisted"] {
+    background: #fff4d9;
+    border-color: #f59e0b;
+    color: #92400e;
+}
+
+.status-select[data-status="selected"] {
+    background: #ecfdf3;
+    border-color: #22c55e;
+    color: #166534;
+}
+
+.status-select[data-status="paid"] {
+    background: #e0f2fe;
+    border-color: #0ea5e9;
+    color: #0c4a6e;
+}
+
+.status-select[data-status="rejected"] {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #991b1b;
+}
+
+.empty-state {
+    text-align: center;
+    color: #7c7c7c;
+    padding: 18px;
+}
+
+.hidden {
+    display: none;
+}

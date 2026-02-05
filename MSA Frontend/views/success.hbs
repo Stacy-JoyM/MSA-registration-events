@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    <link rel="stylesheet" href="/index/styles/index.css">
+    <link rel="stylesheet" href="/partials/navbar/styles/navbar.css">
+    <link rel="stylesheet" href="/success/styles/success.css">
+</head>
+<body>
+    {{> navbar/navbar}}
+
+    <main class="success">
+        <section class="success-card" role="status" aria-live="polite">
+            <div class="success-icon" aria-hidden="true">✓</div>
+            <h1>Application submitted successfully</h1>
+            <p>
+                Thank you for registering for {{eventTitle}}.
+                We have received your application and will be in touch soon.
+            </p>
+            <div class="success-actions">
+                <a class="primary-btn" href="/events">Back to events</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

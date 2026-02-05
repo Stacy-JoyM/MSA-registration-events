@@ -1,0 +1,10 @@
+**/.env
+
+
+MSA Frontend/node_modules/
+MSA Frontend/env
+node_modules/
+env.example 
+MSA Server/node_modules/
+MSA Server/secrets/
+MSA Server/secrets/token.json
