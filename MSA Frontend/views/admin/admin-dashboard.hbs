@@ -37,35 +37,39 @@
         <section id="dashboard" class="admin-dashboard hidden">
             <div class="summary-grid">
                 <div class="summary-card">
-                    <p>Applied</p>
-                    <h3 id="summaryApplied">0</h3>
-                </div>
-                <div class="summary-card">
-                    <p>Shortlisted</p>
-                    <h3 id="summaryShortlisted">0</h3>
-                </div>
-                <div class="summary-card">
-                    <p>Rejected</p>
-                    <h3 id="summaryRejected">0</h3>
+                    <p>Paid</p>
+                    <h3 id="summaryPaid">0</h3>
                 </div>
                 <div class="summary-card">
                     <p>Accepted</p>
                     <h3 id="summarySelected">0</h3>
                 </div>
                 <div class="summary-card">
-                    <p>Paid</p>
-                    <h3 id="summaryPaid">0</h3>
+                    <p>Shortlisted</p>
+                    <h3 id="summaryShortlisted">0</h3>
+                </div>
+                <div class="summary-card">
+                    <p>Yet to Review</p>
+                    <h3 id="summaryApplied">0</h3>
+                </div>
+                <div class="summary-card">
+                    <p>Rejected</p>
+                    <h3 id="summaryRejected">0</h3>
                 </div>
             </div>
 
             <div id="basketballTable" class="admin-table-wrap">
                 <div class="table-header">
-                    <h2>Basketball Applicants</h2>
+                    <div class="table-title">
+                        <h2>Basketball Applicants</h2>
+                        <span class="table-count" id="basketballCount">0 applicants</span>
+                    </div>
                     <button id="refreshBtn" class="admin-btn ghost">Refresh</button>
                 </div>
                 <table class="admin-table">
                     <thead>
                         <tr>
+                            <th>#</th>
                             <th>Player Name</th>
                             <th>Age</th>
                             <th>Position</th>
@@ -82,7 +86,7 @@
                     </thead>
                     <tbody id="basketballApplicationsBody">
                         <tr>
-                            <td colspan="12" class="empty-state">No applications yet.</td>
+                            <td colspan="13" class="empty-state">No applications yet.</td>
                         </tr>
                     </tbody>
                 </table>
@@ -90,11 +94,15 @@
 
             <div id="footballTable" class="admin-table-wrap hidden">
                 <div class="table-header">
-                    <h2>Football Applicants</h2>
+                    <div class="table-title">
+                        <h2>Football Applicants</h2>
+                        <span class="table-count" id="footballCount">0 applicants</span>
+                    </div>
                 </div>
                 <table class="admin-table">
                     <thead>
                         <tr>
+                            <th>#</th>
                             <th>Player Name</th>
                             <th>Age</th>
                             <th>Position</th>
@@ -110,7 +118,7 @@
                     </thead>
                     <tbody id="footballApplicationsBody">
                         <tr>
-                            <td colspan="11" class="empty-state">No applications yet.</td>
+                            <td colspan="12" class="empty-state">No applications yet.</td>
                         </tr>
                     </tbody>
                 </table>

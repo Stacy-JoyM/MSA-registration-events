@@ -8,22 +8,24 @@ const refreshBtn = document.getElementById('refreshBtn');
 const reconnectGmailBtn = document.getElementById('reconnectGmailBtn');
 const gmailStatus = document.getElementById('gmailStatus');
 
-const summaryApplied = document.getElementById('summaryApplied');
 const summaryShortlisted = document.getElementById('summaryShortlisted');
 const summarySelected = document.getElementById('summarySelected');
 const summaryPaid = document.getElementById('summaryPaid');
+const summaryApplied = document.getElementById('summaryApplied');
 const summaryRejected = document.getElementById('summaryRejected');
 const basketballTable = document.getElementById('basketballTable');
 const footballTable = document.getElementById('footballTable');
 const basketballApplicationsBody = document.getElementById('basketballApplicationsBody');
+const basketballCount = document.getElementById('basketballCount');
 const footballApplicationsBody = document.getElementById('footballApplicationsBody');
+const footballCount = document.getElementById('footballCount');
 
 const STATUS_OPTIONS = [
-    { value: 'applied', label: 'Applied' },
-    { value: 'shortlisted', label: 'Shortlisted' },
     { value: 'selected', label: 'Accepted' },
     { value: 'paid', label: 'Paid' },
-    { value: 'rejected', label: 'Rejected' }
+    { value: 'rejected', label: 'Rejected' },
+    { value: 'shortlisted', label: 'Shortlisted' },
+    { value: 'applied', label: 'Yet to Review' }
 ];
 
 const state = {
@@ -359,15 +361,19 @@ const sortApplicationsByStatus = (applications) => {
 
 const renderBasketballTable = (applications) => {
     basketballApplicationsBody.innerHTML = '';
+    if (basketballCount) {
+        const total = applications.length;
+        basketballCount.textContent = `${total} applicant${total === 1 ? '' : 's'}`;
+    }
 
     if (!applications.length) {
         const row = document.createElement('tr');
-        row.innerHTML = '<td colspan="12" class="empty-state">No applications yet.</td>';
+        row.innerHTML = '<td colspan="13" class="empty-state">No applications yet.</td>';
         basketballApplicationsBody.appendChild(row);
         return;
     }
 
-    sortApplicationsByStatus(applications).forEach((application) => {
+    sortApplicationsByStatus(applications).forEach((application, index) => {
         const row = document.createElement('tr');
         const parentName = [application.parentFirstName, application.parentLastName]
             .filter(Boolean)
@@ -378,6 +384,7 @@ const renderBasketballTable = (applications) => {
         const videos = application.videos || [];
 
         const cells = [
+            index + 1,
             application.playerFullName || '—',
             application.playerAge || '—',
             application.playerPosition || application.playerOtherPosition || '—',
@@ -407,15 +414,19 @@ const renderBasketballTable = (applications) => {
 
 const renderFootballTable = (applications) => {
     footballApplicationsBody.innerHTML = '';
+    if (footballCount) {
+        const total = applications.length;
+        footballCount.textContent = `${total} applicant${total === 1 ? '' : 's'}`;
+    }
 
     if (!applications.length) {
         const row = document.createElement('tr');
-        row.innerHTML = '<td colspan="11" class="empty-state">No applications yet.</td>';
+        row.innerHTML = '<td colspan="12" class="empty-state">No applications yet.</td>';
         footballApplicationsBody.appendChild(row);
         return;
     }
 
-    sortApplicationsByStatus(applications).forEach((application) => {
+    sortApplicationsByStatus(applications).forEach((application, index) => {
         const row = document.createElement('tr');
         const teamName = application.playerCurrentTeam || application.playerPreviousTeam || '—';
         const contact = [application.playerPhone, application.playerAltPhone]
@@ -424,6 +435,7 @@ const renderFootballTable = (applications) => {
         const videos = application.videos || [];
 
         const cells = [
+            index + 1,
             application.playerFullName || '—',
             application.playerAge || '—',
             application.playerPosition || application.playerOtherPosition || '—',
@@ -451,26 +463,28 @@ const renderFootballTable = (applications) => {
 };
 
 const loadSummary = async () => {
-    const response = await fetch(`${window.API_BASE_URL}/api/admin/summary?event=${eventFilter.value}`, {
+    const eventType = eventFilter?.value || 'basketball';
+    const response = await fetch(`${window.API_BASE_URL}/api/admin/summary?event=${eventType}`, {
         headers: { Authorization: `Bearer ${state.token}` }
     });
     if (!response.ok) {
         throw new Error('Failed to load summary');
     }
     const data = await response.json();
-    if (summaryApplied) {
-        summaryApplied.textContent = data.summary.applied ?? 0;
-    }
     summaryShortlisted.textContent = data.summary.shortlisted;
     summarySelected.textContent = data.summary.selected;
     summaryPaid.textContent = data.summary.paid;
+    if (summaryApplied) {
+        summaryApplied.textContent = data.summary.applied ?? 0;
+    }
     if (summaryRejected) {
         summaryRejected.textContent = data.summary.rejected ?? 0;
     }
 };
 
 const loadApplications = async () => {
-    const response = await fetch(`${window.API_BASE_URL}/api/admin/applications?event=${eventFilter.value}`, {
+    const eventType = eventFilter?.value || 'basketball';
+    const response = await fetch(`${window.API_BASE_URL}/api/admin/applications?event=${eventType}`, {
         headers: { Authorization: `Bearer ${state.token}` }
     });
     if (!response.ok) {
@@ -479,7 +493,7 @@ const loadApplications = async () => {
     const data = await response.json();
     const applications = data.applications || [];
 
-    if (eventFilter.value === 'football') {
+    if (eventType === 'football') {
         renderFootballTable(applications);
     } else {
         renderBasketballTable(applications);

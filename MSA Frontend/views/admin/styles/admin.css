@@ -155,8 +155,9 @@
 
 .summary-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 16px;
+    width: 100%;
 }
 
 .summary-card {
@@ -186,6 +187,21 @@
     margin-bottom: 16px;
 }
 
+.table-title {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.table-count {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b6b6b;
+    background: #f3f3f3;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
 .admin-table {
     width: 100%;
     border-collapse: collapse;
@@ -195,15 +211,16 @@
 .admin-table th,
 .admin-table td {
     text-align: left;
-    padding: 10px 12px;
+    padding: 8px 10px;
     border-bottom: 1px solid #e6e6e6;
-    font-size: 16px;
+    font-size: 14px;
 }
 
 .admin-table th {
     background: #f3f3f3;
     color: inherit;
     font-weight: 600;
+    white-space: normal;
 }
 
 .admin-table select {
@@ -212,6 +229,11 @@
     border: 1px solid #d2d2d2;
     background: #fff;
     font-size: 15px;
+}
+
+.admin-table .admin-btn {
+    padding: 6px 8px;
+    font-size: 12px;
 }
 
 .status-select {

@@ -4,7 +4,7 @@ const path = require('path');
 const hbs = require('hbs');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 const API_BASE_URL = process.env.API_BASE_URL || 'http://localhost:4000';
 
 // Set view engine

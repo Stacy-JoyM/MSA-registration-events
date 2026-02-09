@@ -2,3 +2,6 @@
 
 node_modules/
 env.example 
+MSA Server/node_modules/
+MSA Server/secrets 
+
