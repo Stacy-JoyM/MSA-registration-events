@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const formContainer = document.getElementById('loginFormContainer');
     const passwordInput = document.getElementById('adminLoginPassword');
     const connectGmailLink = document.getElementById('connectGmailLink');
+    let gmailNeedsLinking = false;
 
     /**
      * PHASE 1: Check Gmail Status
@@ -14,13 +15,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             const status = await response.json();
 
             if (!status.connected || status.expired) {
-                // Show the "Link Gmail" button
+                // Show the warning. Linking Gmail now needs an admin login first,
+                // so keep the password form usable and link Gmail right after login.
+                gmailNeedsLinking = true;
                 warningBox.style.display = 'block';
-                
-                // Optional: Dim the password form to prioritize Gmail linking
-                formContainer.style.opacity = '0.6';
-                passwordInput.disabled = true;
+                formContainer.style.opacity = '1';
+                passwordInput.disabled = false;
             } else {
+                gmailNeedsLinking = false;
                 // Everything is fine, hide warning and enable login
                 warningBox.style.display = 'none';
                 formContainer.style.opacity = '1';
@@ -35,7 +37,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     checkGmailStatus();
 
     if (connectGmailLink) {
-        connectGmailLink.href = `${window.API_BASE_URL}/api/admin/auth/google`;
+        connectGmailLink.textContent = 'Log in below to link Gmail';
+        connectGmailLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            passwordInput.focus();
+        });
     }
 
     /**
@@ -58,6 +64,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (response.ok && data.token) {
                 // Store the token for future admin requests
                 localStorage.setItem('msaAdminToken', data.token);
+                if (gmailNeedsLinking) {
+                    // Go straight to Google to link Gmail; Google returns to the login page afterwards.
+                    window.location.href = `${window.API_BASE_URL}/api/admin/auth/google?token=${encodeURIComponent(data.token)}`;
+                    return;
+                }
                 // Redirect to the dashboard
                 window.location.href = '/admin/dashboard';
             } else {

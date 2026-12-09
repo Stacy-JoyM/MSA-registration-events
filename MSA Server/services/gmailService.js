@@ -40,11 +40,12 @@ const persistTokens = (tokens) => {
     fs.writeFileSync(TOKEN_PATH, JSON.stringify(tokens));
 };
 
-function getAuthUrl() {
+function getAuthUrl(state) {
     const oauth2Client = getOAuthClient();
     return oauth2Client.generateAuthUrl({
         access_type: 'offline',
         prompt: 'consent',
+        state,
         scope: ['https://www.googleapis.com/auth/gmail.send'],
     });
 }

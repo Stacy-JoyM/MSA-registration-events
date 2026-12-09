@@ -2,11 +2,24 @@ const crypto = require('crypto');
 const data = require('../data');
 const { sendEmail } = require('../../services/gmailService');
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
+// No fallback: if ADMIN_PASSWORD is not set, admin login is disabled.
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+if (!ADMIN_PASSWORD) {
+    console.error('ADMIN_PASSWORD is not set. Admin login is disabled until it is configured.');
+}
+
+const passwordMatches = (candidate) => {
+    const a = crypto.createHash('sha256').update(String(candidate)).digest();
+    const b = crypto.createHash('sha256').update(ADMIN_PASSWORD).digest();
+    return crypto.timingSafeEqual(a, b);
+};
 
 const loginAdmin = (registerAdminToken) => (req, res) => {
     const { password } = req.body || {};
-    if (!password || password !== ADMIN_PASSWORD) {
+    if (!ADMIN_PASSWORD) {
+        return res.status(503).json({ error: 'Admin login is not configured on the server.' });
+    }
+    if (!password || !passwordMatches(password)) {
         return res.status(401).json({ error: 'Invalid credentials' });
     }
     const token = crypto.randomBytes(24).toString('hex');

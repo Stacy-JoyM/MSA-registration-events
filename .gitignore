@@ -9,3 +9,9 @@ MSA Server/node_modules/
 MSA Server/secrets/
 MSA Server/secrets/token.json
 
+
+# Never commit applicant uploads, secrets or local notes
+MSA Server/uploads/*
+!MSA Server/uploads/.gitkeep
+MSA Server/secrets/
+MSA Server/data.txt

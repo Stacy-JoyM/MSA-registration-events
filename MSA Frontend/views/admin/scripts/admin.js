@@ -567,7 +567,7 @@ if (logoutBtn) {
 
 if (reconnectGmailBtn) {
     reconnectGmailBtn.addEventListener('click', () => {
-        window.location.href = `${window.API_BASE_URL}/api/admin/auth/google`;
+        window.location.href = `${window.API_BASE_URL}/api/admin/auth/google?token=${encodeURIComponent(state.token)}`;
     });
 }
 
